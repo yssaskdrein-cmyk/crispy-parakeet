@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PARKCOP COFFEE • Dokumentasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="logo-parkcop.jpg" alt="Logo Parkcop Coffee">
+        <div class="title">
+          <strong>PARKCOP COFFEE</strong>
+          <span>Parkir Sebentar • Aman • Nyaman</span>
+        </div>
+      </a>
+      <nav class="menu">
+        <a href="index.html">Beranda</a>
+        <a href="about.html">About</a>
+        <a href="product.html">Product</a>
+        <a href="merchandise.html">Merchandise</a>
+        <a class="active" href="dokumentasi.html">Dokumentasi</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h2>Lampiran Dokumentasi</h2>
+      <p class="lead">
+        Halaman ini khusus untuk menampilkan dokumentasi kegiatan/booth sebagai lampiran UAS.
+        Klik gambar untuk memperbesar (fitur lightbox).
+      </p>
+
+      <div class="gallery">
+        <div class="card thumb" data-src="dokumentasi-1.jpg" data-cap="Dokumentasi 1 • Foto bersama di booth (parkir sign khas).">
+          <img src="dokumentasi-1.jpg" alt="Dokumentasi 1">
+          <div class="cap">Dokumentasi 1 • Foto bersama di booth</div>
+        </div>
+
+        <div class="card thumb" data-src="dokumentasi-2.jpg" data-cap="Dokumentasi 2 • Foto bersama (angle berbeda).">
+          <img src="dokumentasi-2.jpg" alt="Dokumentasi 2">
+          <div class="cap">Dokumentasi 2 • Angle berbeda</div>
+        </div>
+
+        <div class="card thumb" data-src="dokumentasi-3.jpg" data-cap="Dokumentasi 3 • Suasana nongkrong dan diskusi tim.">
+          <img src="dokumentasi-3.jpg" alt="Dokumentasi 3">
+          <div class="cap">Dokumentasi 3 • Suasana kegiatan</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="box">
+      <div class="bar">
+        <div id="lbCap">Dokumentasi</div>
+        <button id="lbClose" type="button">Tutup ✕</button>
+      </div>
+      <img id="lbImg" src="" alt="Preview dokumentasi">
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">© <span id="y"></span> PARKCOP COFFEE</div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+    const closeBtn = document.getElementById("lbClose");
+
+    function openLB(src, cap){
+      lbImg.src = src;
+      lbCap.textContent = cap || "Dokumentasi";
+      lb.classList.add("open");
+      lb.setAttribute("aria-hidden","false");
+    }
+    function closeLB(){
+      lb.classList.remove("open");
+      lb.setAttribute("aria-hidden","true");
+      lbImg.src = "";
+    }
+
+    document.querySelectorAll(".thumb").forEach(el=>{
+      el.addEventListener("click", ()=> openLB(el.dataset.src, el.dataset.cap));
+    });
+
+    closeBtn.addEventListener("click", closeLB);
+    lb.addEventListener("click", (e)=>{ if(e.target === lb) closeLB(); });
+    document.addEventListener("keydown", (e)=>{ if(e.key === "Escape") closeLB(); });
+  </script>
+</body>
+</html>
